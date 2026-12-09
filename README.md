@@ -1,14 +1,16 @@
 # LazilyColorAdjust 🎄
 
+**日本語** | [English](README.en.md)
+
 **紙に印刷した色を目で比べて、写真の印刷色を調整する、オフラインの小さな道具です。**
 
 A small offline tool for visual print-color adjustment, with a GIMP 3 plug-in. A Christmas gift for anyone who wants a simpler way to compare screen and print colors.
 
-**Version 0.1.0 — Christmas Gift 2026**
+**Version 0.2.0 — Christmas Gift 2026**
 
 ## ダウンロードして始める
 
-[Releases](https://github.com/lazillywalker/LazilyColorAdjust/releases)から`LazilyColorAdjust-0.1.0-linux.zip`をダウンロードし、フォルダーごと展開します。`START_HERE.html`をブラウザで開いてください。ZIP内から直接開かないでください。
+[Releases](https://github.com/lazillywalker/LazilyColorAdjust/releases)から`LazilyColorAdjust-0.2.0-linux.zip`をダウンロードし、フォルダーごと展開します。`START_HERE.html`をブラウザで開いてください。ZIP内から直接開かないでください。
 
 1. **基準色を印刷**：今後使うプリンター、用紙、品質、設定でA4のPDFを印刷します。
 2. **7色を選ぶ**：`index.html`を開き、印刷色に近い画面の見本を選びます。JSONで結果を保存します。
@@ -24,6 +26,12 @@ python3 gimp/install.py --target "$HOME/.config/GIMP/3.2/plug-ins"
 GIMPの「色」メニューに「LazilyColorAdjust 印刷用補正…」と「LazilyColorAdjust 補正前後を切り替える」が追加されます。画像全体を新しいレイヤーに補正し、元のレイヤーを保持します。
 
 詳しくは[はじめに](START_HERE.html)と[GIMPプラグインの説明](gimp/README.md)を参照してください。HTMLファイルはGitHubの画面で実行せず、ダウンロードしたローカルファイルを開いて使います。
+
+## 表示言語
+
+色合わせ画面の右上で日本語／英語を切り替えられます。日本語以外のブラウザでは英語が初期表示になります。GIMPプラグインのメニュー・ダイアログ・エラー・進捗・補正レイヤー名はGIMP本体の表示言語に従います。GIMPの言語変更後は再起動してください。英語版の基準PDF、AI用指示、使い方も同梱しています。既存の0.1.0のJSONはそのまま読み込めます。
+
+既存のプラグインを更新する場合は、インストールコマンドの末尾に `--upgrade` を追加してください。旧版は `lca-plugin-backups` に保存されます。
 
 ## できること
 
@@ -60,7 +68,7 @@ PDF経由でカラー印刷に成功した実例があるため、この配布�
 - JavaScriptの計算・JSON・指示生成テスト6件。
 - ブラウザのオフライン操作、JSON/TXT保存、JSON再読込、狭い画面の表示を確認。
 - A4 PDFのRGB値、sRGB ICC、埋込日本語フォント、ページ構成を検証。
-- プラグインの単体テスト6件、実際のGIMPによる統合検証21項目。
+- プラグインの単体テスト6件、実際のGIMPによる統合検証を日本語・英語それぞれで実施。
 - 参照用Python実装とGIMP出力は、1536×1024写真の全RGB値が一致。
 - 利用者から、補正とPDF経由のカラー印刷の成功報告あり。全機種の動作を保証するものではありません。
 

@@ -1,0 +1,120 @@
+msgid ""
+msgstr "Project-Id-Version: LazilyColorAdjust 0.2.0\nLanguage: ja\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nPO-Revision-Date: 2026-12-10 05:00+0900\nLast-Translator: lazillywalker\nLanguage-Team: Japanese\n"
+
+msgid "Anchor the floating selection before running the correction."
+msgstr "フローティング選択範囲を確定してから実行してください。"
+
+msgid "Choose a JSON file of 100 KB or less."
+msgstr "100KB以下のJSONを選んでください。"
+
+msgid "Choose a LazilyColorAdjust JSON with all seven colors measured."
+msgstr "7色すべて測定したLazilyColorAdjustのJSONを選びます。"
+
+msgid "Choose a correction JSON saved on this computer."
+msgstr "パソコンに保存した補正JSONを選んでください。"
+
+msgid "Choose your saved JSON profile.\nThe entire visible image is corrected. Original layers are kept.\nUse Colors → LazilyColorAdjust Toggle Before/After to compare."
+msgstr "保存したJSONを選んでください。\n表示中の画像全体を補正します。元のレイヤーは残ります。\n補正後は「色 → LazilyColorAdjust 補正前後を切り替える」で比較できます。"
+
+msgid "Color entries are missing or duplicated."
+msgstr "色の情報が不足または重複しています。"
+
+msgid "Convert the image to GIMP's built-in sRGB profile first. Assigning a profile is not a color conversion."
+msgstr "画像をGIMP内蔵のsRGBへ「変換」してから実行してください。プロファイルの割り当てだけでは色が変わります。"
+
+msgid "Correct print colors using a visual-calibration JSON profile."
+msgstr "目視測定のJSONから印刷用の色を補正します。"
+
+msgid "Correct the entire visible image on a new layer while keeping the originals. Selections do not limit processing. Experimental correction for 8-bit sRGB images."
+msgstr "表示中の画像全体を新しいレイヤーへ補正し、元のレイヤーは保持します。選択範囲に関係なく全体が対象です。8bit sRGB画像用の試作補正です。"
+
+msgid "Correcting colors for printing…"
+msgstr "印刷用の色を補正しています…"
+
+msgid "Correction values for all seven colors are required."
+msgstr "7色分の補正値が必要です。"
+
+msgid "Could not add the corrected layer."
+msgstr "補正レイヤーを追加できませんでした。"
+
+msgid "Could not create a copy of the visible image."
+msgstr "表示画像のコピーを作れませんでした。"
+
+msgid "Could not open the JSON. Check the file location and text encoding."
+msgstr "JSONを開けません。保存場所と文字コードを確認してください。"
+
+msgid "Could not read the JSON. Choose a profile saved by LazilyColorAdjust."
+msgstr "JSONを読み取れません。LazilyColorAdjustで保存したJSONを選んでください。"
+
+msgid "Could not start an undo group."
+msgstr "取り消し用の履歴を開始できません。"
+
+msgid "Duplicate JSON keys."
+msgstr "JSONの項目が重複しています。"
+
+msgid "Invalid RGBA buffer size."
+msgstr "RGBAバッファのサイズが正しくありません。"
+
+msgid "Invalid calibration date."
+msgstr "調整日時が正しくありません。"
+
+msgid "Invalid color entry."
+msgstr "色の情報が正しくありません。"
+
+msgid "Invalid print settings."
+msgstr "印刷条件の形式が正しくありません。"
+
+msgid "LCA Corrected — "
+msgstr "LCA 補正後 — "
+
+msgid "LazilyColorAdjust Print Correction…"
+msgstr "LazilyColorAdjust 印刷用補正…"
+
+msgid "LazilyColorAdjust Toggle Before/After"
+msgstr "LazilyColorAdjust 補正前後を切り替える"
+
+msgid "LazilyColorAdjust — Print Correction"
+msgstr "LazilyColorAdjust — 印刷用補正"
+
+msgid "Open an RGB image. Grayscale and indexed images are not supported."
+msgstr "RGB画像を開いてください。グレースケール・インデックス画像は未対応です。"
+
+msgid "Run LazilyColorAdjust Print Correction on this image first."
+msgstr "この画像で一度「LazilyColorAdjust 印刷用補正」を実行してください。"
+
+msgid "Saved correction JSON"
+msgstr "保存した補正JSON"
+
+msgid "Selected densities and correction factors do not match."
+msgstr "選択した濃さと補正係数が一致しません。"
+
+msgid "Some colors are unmeasured. Calibrate all seven colors and save the profile again."
+msgstr "未測定の色があります。7色すべてを調整してから保存してください。"
+
+msgid "Stopped because the visible image dimensions do not match."
+msgstr "表示画像のサイズが一致しないため中止しました。"
+
+msgid "The layer structure has changed since correction. Compare manually using the eye icons, or undo the correction."
+msgstr "補正後にレイヤー構成が変わっています。目のアイコンで手動比較するか、補正を取り消してください。"
+
+msgid "The profile contains a non-finite number."
+msgstr "有限でない数値があります。"
+
+msgid "The selected density is out of range."
+msgstr "濃さの値が範囲外です。"
+
+msgid "There are no visible layers."
+msgstr "表示されているレイヤーがありません。"
+
+msgid "This image already has a correction. Use Toggle Before/After to compare, or undo the correction before applying it again."
+msgstr "この画像には補正結果があります。「補正前後を切り替える」で比較できます。やり直す場合は補正を取り消してください。"
+
+msgid "This is not a LazilyColorAdjust profile."
+msgstr "LazilyColorAdjustのJSONではありません。"
+
+msgid "This version supports 8-bit non-linear RGB images. Convert the precision of a duplicate image and try again."
+msgstr "初版は8bit・非線形のRGB画像に対応しています。画像の複製で精度を変換してお試しください。"
+
+msgid "Unsupported correction method."
+msgstr "対応していない補正方式です。"
+

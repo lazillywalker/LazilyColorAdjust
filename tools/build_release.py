@@ -6,8 +6,8 @@ import hashlib
 root = Path(__file__).resolve().parents[1]
 dist = root / 'dist'
 dist.mkdir(exist_ok=True)
-archive = dist / 'LazilyColorAdjust-0.1.0-linux.zip'
-prefix = 'LazilyColorAdjust-0.1.0-linux'
+archive = dist / 'LazilyColorAdjust-0.2.0-linux.zip'
+prefix = 'LazilyColorAdjust-0.2.0-linux'
 assert (root/'LICENSE').is_file()
 with ZipFile(archive,'w',ZIP_DEFLATED) as z:
     for p in sorted(root.rglob('*')):

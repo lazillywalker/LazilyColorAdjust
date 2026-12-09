@@ -5,6 +5,7 @@ from datetime import datetime
 import json
 import math
 from pathlib import Path
+from lca_i18n import _
 
 COLOR_IDS = ('red', 'green', 'blue', 'cyan', 'magenta', 'yellow', 'gray')
 CORNERS = {'gray': 0, 'blue': 1, 'green': 2, 'cyan': 3,
@@ -28,25 +29,25 @@ def _unique_object(pairs):
     result = {}
     for key, value in pairs:
         if key in result:
-            raise ProfileError('JSONの項目が重複しています。')
+            raise ProfileError(_("Duplicate JSON keys."))
         result[key] = value
     return result
 
 
 def parse_profile(text):
     if not isinstance(text, str) or len(text.encode('utf-8')) > MAX_BYTES:
-        raise ProfileError('100KB以下のJSONを選んでください。')
+        raise ProfileError(_("Choose a JSON file of 100 KB or less."))
     try:
         p = json.loads(text, object_pairs_hook=_unique_object,
-                       parse_constant=lambda _: (_ for _ in ()).throw(ProfileError('有限でない数値があります。')))
+                       parse_constant=lambda _value: (_ for _ in ()).throw(ProfileError(_("The profile contains a non-finite number."))))
     except (json.JSONDecodeError, UnicodeError) as exc:
-        raise ProfileError('JSONを読み取れません。LazilyColorAdjustで保存したJSONを選んでください。') from exc
+        raise ProfileError(_("Could not read the JSON. Choose a profile saved by LazilyColorAdjust.")) from exc
     if not isinstance(p, dict) or p.get('app') != 'LazilyColorAdjust':
-        raise ProfileError('LazilyColorAdjustのJSONではありません。')
+        raise ProfileError(_("This is not a LazilyColorAdjust profile."))
     if (type(p.get('schemaVersion')) is not int or p['schemaVersion'] != 1
             or p.get('method') != 'linear-density-ratio-v1'
             or p.get('colorSpace') != 'sRGB' or p.get('baselineDensity') != 60):
-        raise ProfileError('対応していない補正方式です。')
+        raise ProfileError(_("Unsupported correction method."))
     when = p.get('adjustedAt')
     try:
         if not isinstance(when, str) or 'T' not in when:
@@ -55,29 +56,29 @@ def parse_profile(text):
         if date.tzinfo is None:
             raise ValueError()
     except ValueError as exc:
-        raise ProfileError('調整日時が正しくありません。') from exc
+        raise ProfileError(_("Invalid calibration date.")) from exc
     meta = p.get('metadata')
     if not isinstance(meta, dict) or any(not isinstance(meta.get(k), str) or len(meta[k]) > 200
                                          for k in ('printer', 'paper', 'quality')):
-        raise ProfileError('印刷条件の形式が正しくありません。')
+        raise ProfileError(_("Invalid print settings."))
     rows = p.get('colors')
     if not isinstance(rows, list) or len(rows) != 7:
-        raise ProfileError('7色分の補正値が必要です。')
+        raise ProfileError(_("Correction values for all seven colors are required."))
     factors, densities = {}, {}
     for row in rows:
         if not isinstance(row, dict):
-            raise ProfileError('色の情報が正しくありません。')
+            raise ProfileError(_("Invalid color entry."))
         key = row.get('id')
         if not isinstance(key, str) or key not in COLOR_IDS or key in factors:
-            raise ProfileError('色の情報が不足または重複しています。')
+            raise ProfileError(_("Color entries are missing or duplicated."))
         density, stored = row.get('selectedDensity'), row.get('correctionFactor')
         if density is None:
-            raise ProfileError('未測定の色があります。7色すべてを調整してから保存してください。')
+            raise ProfileError(_("Some colors are unmeasured. Calibrate all seven colors and save the profile again."))
         if type(density) is not int or not 20 <= density <= 100:
-            raise ProfileError('濃さの値が範囲外です。')
+            raise ProfileError(_("The selected density is out of range."))
         expected = 60 / density
         if type(stored) not in (float, int) or not math.isfinite(stored) or abs(stored - expected) > 1e-6:
-            raise ProfileError('選択した濃さと補正係数が一致しません。')
+            raise ProfileError(_("Selected densities and correction factors do not match."))
         factors[key], densities[key] = expected, density
     return Profile(factors, densities, meta['printer'], when)
 
@@ -87,10 +88,10 @@ def load_profile(path):
         with Path(path).open('rb') as stream:
             raw = stream.read(MAX_BYTES + 1)
         if len(raw) > MAX_BYTES:
-            raise ProfileError('100KB以下のJSONを選んでください。')
+            raise ProfileError(_("Choose a JSON file of 100 KB or less."))
         return parse_profile(raw.decode('utf-8-sig'))
     except (OSError, UnicodeError) as exc:
-        raise ProfileError('JSONを開けません。保存場所と文字コードを確認してください。') from exc
+        raise ProfileError(_("Could not open the JSON. Check the file location and text encoding.")) from exc
 
 
 def make_lut(profile):
@@ -128,7 +129,7 @@ def transform_rgb(r, g, b, lut):
 def transform_rgba_u8(data, lut):
     """Preserve alpha byte-for-byte. No Pillow/NumPy dependency in GIMP."""
     if len(data) % 4:
-        raise ValueError('RGBAバッファのサイズが正しくありません。')
+        raise ValueError(_("Invalid RGBA buffer size."))
     out = bytearray(data)
     for i in range(0, len(out), 4):
         r, g, b = transform_rgb(out[i] / 255, out[i+1] / 255, out[i+2] / 255, lut)

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""LazilyColorAdjust 0.1.0 for GIMP 3; local files and native GIMP APIs only."""
+"""LazilyColorAdjust 0.2.0 for GIMP 3; local files and native GIMP APIs only."""
 import json
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lca_i18n import _
 from lca_core import load_profile, make_lut, transform_rgba_u8
 import gi
 
@@ -25,18 +26,18 @@ def _tagged_layers(image):
 
 def validate_image(image):
     if image.get_base_type() != Gimp.ImageBaseType.RGB:
-        raise ValueError('RGB画像を開いてください。グレースケール・インデックス画像は未対応です。')
+        raise ValueError(_("Open an RGB image. Grayscale and indexed images are not supported."))
     if image.get_precision() not in (Gimp.Precision.U8_NON_LINEAR, Gimp.Precision.U8_PERCEPTUAL):
-        raise ValueError('初版は8bit・非線形のRGB画像に対応しています。画像の複製で精度を変換してお試しください。')
+        raise ValueError(_("This version supports 8-bit non-linear RGB images. Convert the precision of a duplicate image and try again."))
     profile = image.get_effective_color_profile()
     if profile is None or not profile.is_equal(Gimp.ColorProfile.new_rgb_srgb()):
-        raise ValueError('画像をGIMP内蔵のsRGBへ「変換」してから実行してください。プロファイルの割り当てだけでは色が変わります。')
+        raise ValueError(_("Convert the image to GIMP's built-in sRGB profile first. Assigning a profile is not a color conversion."))
     if image.get_floating_sel() is not None:
-        raise ValueError('フローティング選択範囲を確定してから実行してください。')
+        raise ValueError(_("Anchor the floating selection before running the correction."))
     if _tagged_layers(image):
-        raise ValueError('この画像には補正結果があります。「補正前後を切り替える」で比較できます。やり直す場合は補正を取り消してください。')
+        raise ValueError(_("This image already has a correction. Use Toggle Before/After to compare, or undo the correction before applying it again."))
     if not any(layer.get_visible() for layer in image.get_layers()):
-        raise ValueError('表示されているレイヤーがありません。')
+        raise ValueError(_("There are no visible layers."))
 
 
 def apply_to_image(image, filename):
@@ -48,12 +49,12 @@ def apply_to_image(image, filename):
     output, inserted = None, False
     old_selection = list(image.get_selected_layers())
     if not image.undo_group_start():
-        raise RuntimeError('取り消し用の履歴を開始できません。')
+        raise RuntimeError(_("Could not start an undo group."))
     try:
-        name = 'LCA 補正後 — ' + (profile.printer or Path(filename).stem)
+        name = _("LCA Corrected — ") + (profile.printer or Path(filename).stem)
         output = Gimp.Layer.new_from_visible(image, image, name)
         if output is None:
-            raise RuntimeError('表示画像のコピーを作れませんでした。')
+            raise RuntimeError(_("Could not create a copy of the visible image."))
         output.set_offsets(0, 0)
         output.set_mode(Gimp.LayerMode.NORMAL)
         output.set_opacity(100)
@@ -62,8 +63,8 @@ def apply_to_image(image, filename):
         buffer = output.get_buffer()
         width, height = output.get_width(), output.get_height()
         if (width, height) != (image.get_width(), image.get_height()):
-            raise RuntimeError('表示画像のサイズが一致しないため中止しました。')
-        Gimp.progress_init('印刷用の色を補正しています…')
+            raise RuntimeError(_("Stopped because the visible image dimensions do not match."))
+        Gimp.progress_init(_("Correcting colors for printing…"))
         rows = max(1, min(32, 65536 // max(width, 1)))
         for y in range(0, height, rows):
             rect = Gegl.Rectangle.new(0, y, width, min(rows, height-y))
@@ -77,9 +78,9 @@ def apply_to_image(image, filename):
                               for layer, visible in states]}
         output.attach_parasite(Gimp.Parasite.new(TAG, 1, json.dumps(info).encode('utf-8')))
         if not image.insert_layer(output, None, 0):
-            raise RuntimeError('補正レイヤーを追加できませんでした。')
+            raise RuntimeError(_("Could not add the corrected layer."))
         inserted = True
-        for layer, _ in states:
+        for layer, was_visible in states:
             layer.set_visible(False)
         image.set_selected_layers([output])
         return output
@@ -101,7 +102,7 @@ def apply_to_image(image, filename):
 def toggle_comparison(image):
     matches = _tagged_layers(image)
     if len(matches) != 1:
-        raise ValueError('この画像で一度「LazilyColorAdjust 印刷用補正」を実行してください。')
+        raise ValueError(_("Run LazilyColorAdjust Print Correction on this image first."))
     output = matches[0]
     try:
         raw = bytes(output.get_parasite(TAG).get_data())
@@ -117,7 +118,7 @@ def toggle_comparison(image):
         if {x['tattoo'] for x in stored} != set(current):
             raise ValueError()
     except (ValueError, TypeError, KeyError, AttributeError) as exc:
-        raise ValueError('補正後にレイヤー構成が変わっています。目のアイコンで手動比較するか、補正を取り消してください。') from exc
+        raise ValueError(_("The layer structure has changed since correction. Compare manually using the eye icons, or undo the correction.")) from exc
     # Actual visibility, rather than saved UI state, also respects manual eye toggles.
     show_after = not output.get_visible()
     image.undo_group_start()
@@ -139,9 +140,9 @@ def choose_profile(procedure, config):
     gi.require_version('Gtk', '3.0')
     from gi.repository import GimpUi, Gtk
     GimpUi.init('lazily-color-adjust')
-    dialog = GimpUi.ProcedureDialog.new(procedure, config, 'LazilyColorAdjust — 印刷用補正')
+    dialog = GimpUi.ProcedureDialog.new(procedure, config, _("LazilyColorAdjust — Print Correction"))
     GimpUi.window_set_transient(dialog)
-    label = Gtk.Label(label='保存したJSONを選んでください。\n表示中の画像全体を補正します。元のレイヤーは残ります。\n補正後は「色 → LazilyColorAdjust 補正前後を切り替える」で比較できます。')
+    label = Gtk.Label(label=_("Choose your saved JSON profile.\nThe entire visible image is corrected. Original layers are kept.\nUse Colors → LazilyColorAdjust Toggle Before/After to compare."))
     label.set_line_wrap(True)
     label.set_xalign(0)
     label.set_margin_start(12)
@@ -160,7 +161,7 @@ def choose_profile(procedure, config):
 
 class LazilyColorAdjust(Gimp.PlugIn):
     def do_set_i18n(self, name):
-        return False, None, None
+        return True, 'lazily-color-adjust', 'locale'
 
     def do_query_procedures(self):
         return [APPLY, COMPARE]
@@ -171,16 +172,15 @@ class LazilyColorAdjust(Gimp.PlugIn):
         procedure = Gimp.ImageProcedure.new(self, name, Gimp.PDBProcType.PLUGIN, self.run, None)
         procedure.set_image_types('RGB*')
         procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE)
-        procedure.set_menu_label('LazilyColorAdjust 印刷用補正…' if name == APPLY else 'LazilyColorAdjust 補正前後を切り替える')
+        procedure.set_menu_label(_("LazilyColorAdjust Print Correction…") if name == APPLY else _("LazilyColorAdjust Toggle Before/After"))
         procedure.add_menu_path('<Image>/Colors')
         procedure.set_attribution('LazilyColorAdjust', 'LazilyColorAdjust', '2026')
         procedure.set_documentation(
-            '目視測定のJSONから印刷用の色を補正します。',
-            '表示中の画像全体を新しいレイヤーへ補正し、元のレイヤーは保持します。'
-            '選択範囲に関係なく全体が対象です。8bit sRGB画像用の試作補正です。', None)
+            _("Correct print colors using a visual-calibration JSON profile."),
+            _("Correct the entire visible image on a new layer while keeping the originals. Selections do not limit processing. Experimental correction for 8-bit sRGB images."), None)
         if name == APPLY:
-            procedure.add_file_argument('profile-file', '保存した補正JSON',
-                                        '7色すべて測定したLazilyColorAdjustのJSONを選びます。',
+            procedure.add_file_argument('profile-file', _("Saved correction JSON"),
+                                        _("Choose a LazilyColorAdjust JSON with all seven colors measured."),
                                         Gimp.FileChooserAction.OPEN, False, None,
                                         GObject.ParamFlags.READWRITE)
         return procedure
@@ -197,7 +197,7 @@ class LazilyColorAdjust(Gimp.PlugIn):
                         return procedure.new_return_values(Gimp.PDBStatusType.CANCEL, None)
                 selected = config.get_property('profile-file')
                 if selected is None or selected.get_path() is None:
-                    raise ValueError('パソコンに保存した補正JSONを選んでください。')
+                    raise ValueError(_("Choose a correction JSON saved on this computer."))
                 apply_to_image(image, selected.get_path())
             return procedure.new_return_values(Gimp.PDBStatusType.SUCCESS, None)
         except Exception as exc:

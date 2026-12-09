@@ -1,26 +1,63 @@
 {
-  "gimp": "3.2.4",
-  "passed": [
-    "plugin and comparison procedures registered",
-    "native JSON chooser cancellation",
-    "native JSON chooser acceptance",
-    "native output matches pure pixel transform exactly",
-    "alpha preserved byte-for-byte",
-    "original pixels preserved",
-    "only one corrected layer added",
-    "source hidden and corrected result visible",
-    "compare restores original visibility",
-    "compare restores corrected visibility",
-    "double correction rejected without adding layers",
-    "comparison rejects changed layer structure",
-    "real photo dimensions unchanged",
-    "real photo precision unchanged",
-    "real photo resolution unchanged",
-    "real photo profile unchanged",
-    "real photo original pixel data unchanged",
-    "layered XCF save",
-    "comparison works after XCF reopen",
-    "invalid JSON rejected with original intact",
-    "unsupported precision rejected without conversion"
-  ]
+  "version": "0.2.0",
+  "languages": {
+    "ja": {
+      "gimp": "3.2.4",
+      "passed": [
+        "plugin and comparison procedures registered",
+        "native JSON chooser cancellation",
+        "native JSON chooser acceptance",
+        "native menu localized: ja",
+        "corrected layer name localized",
+        "native output matches pure pixel transform exactly",
+        "alpha preserved byte-for-byte",
+        "original pixels preserved",
+        "only one corrected layer added",
+        "source hidden and corrected result visible",
+        "compare restores original visibility",
+        "compare restores corrected visibility",
+        "double correction rejected without adding layers",
+        "comparison rejects changed layer structure",
+        "real photo dimensions unchanged",
+        "real photo precision unchanged",
+        "real photo resolution unchanged",
+        "real photo profile unchanged",
+        "real photo original pixel data unchanged",
+        "layered XCF save",
+        "comparison works after XCF reopen",
+        "invalid JSON rejected with original intact",
+        "native error localized",
+        "unsupported precision rejected without conversion"
+      ]
+    },
+    "en": {
+      "gimp": "3.2.4",
+      "passed": [
+        "plugin and comparison procedures registered",
+        "native JSON chooser cancellation",
+        "native JSON chooser acceptance",
+        "native menu localized: en",
+        "corrected layer name localized",
+        "native output matches pure pixel transform exactly",
+        "alpha preserved byte-for-byte",
+        "original pixels preserved",
+        "only one corrected layer added",
+        "source hidden and corrected result visible",
+        "compare restores original visibility",
+        "compare restores corrected visibility",
+        "double correction rejected without adding layers",
+        "comparison rejects changed layer structure",
+        "real photo dimensions unchanged",
+        "real photo precision unchanged",
+        "real photo resolution unchanged",
+        "real photo profile unchanged",
+        "real photo original pixel data unchanged",
+        "layered XCF save",
+        "comparison works after XCF reopen",
+        "invalid JSON rejected with original intact",
+        "native error localized",
+        "unsupported precision rejected without conversion"
+      ]
+    }
+  }
 }

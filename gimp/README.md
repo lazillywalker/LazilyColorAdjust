@@ -1,6 +1,14 @@
-# LazilyColorAdjust for GIMP 3 — 0.1.0
+# LazilyColorAdjust for GIMP 3 — 0.2.0
 
 LazilyColorAdjustで保存したJSONを読み込み、表示中の画像全体を印刷用に補正するプラグインです。目視測定に基づく試作補正をGIMP上で実行できます。ネット通信、外部API、Pillow、NumPyは使用しません。GIMP同梱のPythonとGI/GEGLで動作します。
+
+[English](README.en.md)
+
+## 表示言語と更新
+
+GIMP本体が日本語なら日本語、それ以外なら英語で表示します。メニューだけでなく、説明、エラー、進捗、補正レイヤー名も切り替わります。GIMPの表示言語を変更したら再起動してください。
+
+既存版の更新には `python3 gimp/install.py --target "配置先のplug-ins" --upgrade` を配布物のルートから実行します。旧版はプラグインフォルダーの隣の `lca-plugin-backups` に残ります。手動コピーでは追加の `lca_i18n.py` と `locale/` も含めてください。
 
 ## 使い方
 
@@ -32,7 +40,7 @@ ZIPを展開して、このREADMEと同じフォルダーで次を実行しま�
 python3 install.py --target "$HOME/.config/GIMP/3.2/plug-ins"
 ```
 
-インストーラーは新しい`lazily-color-adjust`フォルダーと2つのPythonファイルだけを配置します。既存の同名フォルダーがあれば上書きせずに中止します。GIMP本体、印刷設定、OS設定は変更しません。インストール後は作業中の画像を保存してからGIMPを再起動してください。
+インストーラーはPythonファイル3つと翻訳カタログを配置します。通常は既存版を上書きせず、`--upgrade` 指定時に旧版をバックアップして更新します。GIMP本体、印刷設定、OS設定は変更しません。インストール後は作業中の画像を保存してからGIMPを再起動してください。
 
 手動の場合は、`plug-ins/lazily-color-adjust`をユーザー用プラグインフォルダーへ丸ごとコピーし、メインファイルに実行権限を付けます。
 
@@ -69,7 +77,7 @@ chmod +x /配置先/plug-ins/lazily-color-adjust/lazily-color-adjust.py
 2026-12-10、LinuxのFlatpakユーザー版GIMP **3.2.4**で確認しました。通常の設定から分けたフォルダーとネット無効のテスト環境を使用しました。
 
 - 標準ライブラリだけの単体テスト6件：7色の基準値、6つの補間領域、補正なしの一致、グレー維持、透明度、色域制限、不正JSONと未測定色の拒否。
-- 実際のGIMPで21項目：メニュー用処理の登録、JSONダイアログの確定・キャンセル、画素変換、新規レイヤー、元画素保持、透明度、比較切替、二重補正拒否、レイヤー構成変更の検出、実写真のサイズ・精度・解像度・プロファイル保持、XCF保存・再読込後の比較、不正JSON、非対応精度の拒否。
+- 実際のGIMPで日本語・英語それぞれ24項目：メニュー用処理の登録、JSONダイアログの確定・キャンセル、画素変換、新規レイヤー、元画素保持、透明度、比較切替、二重補正拒否、レイヤー構成変更の検出、実写真のサイズ・精度・解像度・プロファイル保持、XCF保存・再読込後の比較、不正JSON、非対応精度の拒否。
 - 実際のGIMPで処理した1536×1024写真のRGB値は、参照用Python実装の修正後画像と**全4,718,592チャンネルで完全一致**しました。
 - 画面のメニューを人がクリックする一連の操作と、印刷した紙の効果の確認は利用者の環境で実施してください。
 - GIMP 3.0.x、別のLinux配布環境、システム版GIMP 3.2.8、Windows、macOSでは未検証です。
@@ -88,8 +96,10 @@ python3 tests/test_core.py
 LazilyColorAdjust-GIMP/
 ├── plug-ins/lazily-color-adjust/
 │   ├── lazily-color-adjust.py    GIMP 3連携・JSON選択・比較切替
-│   └── lca_core.py               JSON検証・独立した補正計算
-├── install.py                   上書きをしない配置ツール
+│   ├── lca_core.py               JSON検証・独立した補正計算
+│   ├── lca_i18n.py               gettext言語設定
+│   └── locale/                   日本語翻訳カタログ
+├── install.py                   バックアップ付き更新に対応
 ├── tests/test_core.py           単体テスト
 ├── tests/native_test.py         実GIMP統合テスト
 ├── TEST_RESULTS.json            実GIMPテスト結果

@@ -7,7 +7,7 @@ const {pathToFileURL}=require('node:url');
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||undefined,args:['--no-sandbox']});
  try{
- const context=await browser.newContext({offline:true,acceptDownloads:true});
+ const context=await browser.newContext({offline:true,acceptDownloads:true,locale:'ja-JP'});
  const page=await context.newPage();const errors=[],external=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url()))external.push(r.url());});
  page.on('dialog',d=>d.accept());

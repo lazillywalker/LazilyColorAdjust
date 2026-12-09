@@ -1,18 +1,15 @@
-# LazilyColorAdjust 0.1.0 — Christmas Gift 2026 🎄
+# LazilyColorAdjust 0.2.0 — Japanese + English 🎄
 
-印刷した色を目で見比べて、写真の印刷色を調整する小さなオフラインツールを公開します。
+English support is now included alongside Japanese.
 
-**利用する方は `LazilyColorAdjust-0.1.0-linux.zip` をダウンロードして展開し、`START_HERE.html`を開いてください。**
+- Browser language selector, English AI instructions and reference PDF.
+- GIMP menus, dialog guidance, validation errors, progress and layer names follow GIMP's language.
+- English quick start and installation guide.
+- Existing 0.1.0 JSON profiles remain compatible. Correction math is unchanged.
+- Use `--upgrade` to update the plug-in while keeping a backup; restart GIMP afterwards.
 
-- A4の7色シートを印刷して、画面で近い色を選択。
-- 補正値をJSONで保存。
-- GIMP 3プラグインで写真を補正し、補正前後を切替比較。
-- 補正後をPDFにして印刷。
+Download `LazilyColorAdjust-0.2.0-linux.zip`, extract it, and open `START_HERE_EN.html` (English) or `START_HERE.html` (日本語).
 
-Linux Flatpak版GIMP 3.2.4で実機検証済みです。初版の画像補正は8bit・非線形RGB、GIMP内蔵sRGBに対応します。元のレイヤーは保持します。GIMP本体は同梱しません。
+日本語と英語に対応しました。色合わせ画面で言語を切り替えられ、GIMP側は本体の表示言語に従います。既存のJSONと今回成功した補正処理はそのまま使えます。更新にはインストールコマンドに `--upgrade` を付けて、GIMPを再起動してください。
 
-HTMLの色合わせはLinux・Windows・macOSで使える構成ですが、GIMPプラグインのWindows・macOS対応は未検証です。
-
-目視による簡易補正です。ICCプロファイルによる厳密な色管理とは異なるため、元画像を残して印刷結果を確かめてください。個人の補正JSONや写真は同梱しません。
-
-MIT License。メリークリスマス！
+Tested on Linux Flatpak GIMP 3.2.4. The plug-in supports 8-bit non-linear RGB using GIMP's built-in sRGB. Visual correction is approximate; verify with actual prints. MIT License.

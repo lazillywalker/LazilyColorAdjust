@@ -3,7 +3,9 @@ from pathlib import Path
 from pypdf import PdfReader
 from pypdf.generic import ContentStream
 
-path = Path(__file__).resolve().parents[1] / 'pdf/color_test_A4.pdf'
+import sys
+language = sys.argv[1] if len(sys.argv)>1 else 'ja'
+path = Path(__file__).resolve().parents[1] / ('pdf/color_test_A4_en.pdf' if language=='en' else 'pdf/color_test_A4.pdf')
 reader = PdfReader(path)
 assert len(reader.pages) == 1
 page = reader.pages[0]
@@ -19,8 +21,9 @@ fills = [tuple(float(v) for v in operands) for operands,op in ops if op == b'rg'
 for color in expected:
     assert any(all(abs(a-b/255) < 1e-6 for a,b in zip(fill,color)) for fill in fills), color
 text = page.extract_text()
-for word in ['基準色シート','赤','緑','青','シアン','マゼンタ','黄色','グレー','印刷品質']:
+words = ['Reference sheet','Red','Green','Blue','Cyan','Magenta','Yellow','Gray','print quality'] if language=='en' else ['基準色シート','赤','緑','青','シアン','マゼンタ','黄色','グレー','印刷品質']
+for word in words:
     assert word in text, word
 fonts = page['/Resources']['/Font'].get_object().values()
 assert any('/FontFile2' in f.get_object().get('/FontDescriptor',{}).get_object() for f in fonts if '/FontDescriptor' in f.get_object())
-print('PASS: one A4 portrait page, embedded sRGB profile, exact seven RGB fills, Japanese labels and embedded font')
+print('PASS: one A4 portrait page, embedded sRGB profile, exact seven RGB fills, localized labels and embedded font ('+language+')')
