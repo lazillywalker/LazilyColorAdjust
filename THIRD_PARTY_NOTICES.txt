@@ -1,0 +1,14 @@
+Embedded font in pdf/color_test_A4.pdf: Ume P Gothic C5 (梅PゴシックC5)
+Author: HORAI Wataru (蓬莱和多流)
+
+License notice from the original font name table:
+This font is a free software. Unlimited permission is granted to use, copy,
+and distribute it, with or without modification, either commercially and
+noncommercially. THIS FONT IS PROVIDED "AS IS" WITHOUT WARRANTY.
+
+このフォントはフリー（自由な）ソフトウエアです。あらゆる改変の有無に関わらず、
+また商業的な利用であっても、自由に利用、複製、再配布することができますが、
+全て無保証とさせていただきます。
+
+The PDF embeds only the glyph subset needed for this reference sheet.
+No original font file or runtime JavaScript libraries are distributed.

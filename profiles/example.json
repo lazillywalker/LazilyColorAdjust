@@ -1,0 +1,58 @@
+{
+  "app": "LazilyColorAdjust",
+  "version": "0.1.0",
+  "schemaVersion": 1,
+  "method": "linear-density-ratio-v1",
+  "colorSpace": "sRGB",
+  "baselineDensity": 60,
+  "adjustedAt": "2026-12-10T00:00:00.000Z",
+  "metadata": {
+    "printer": "サンプル（架空）",
+    "paper": "普通紙（例）",
+    "quality": "標準（例）"
+  },
+  "colors": [
+    {
+      "id": "red",
+      "name": "赤",
+      "selectedDensity": 75,
+      "correctionFactor": 0.8
+    },
+    {
+      "id": "green",
+      "name": "緑",
+      "selectedDensity": 60,
+      "correctionFactor": 1
+    },
+    {
+      "id": "blue",
+      "name": "青",
+      "selectedDensity": 55,
+      "correctionFactor": 1.0909090909090908
+    },
+    {
+      "id": "cyan",
+      "name": "シアン",
+      "selectedDensity": 65,
+      "correctionFactor": 0.9230769230769231
+    },
+    {
+      "id": "magenta",
+      "name": "マゼンタ",
+      "selectedDensity": 70,
+      "correctionFactor": 0.8571428571428571
+    },
+    {
+      "id": "yellow",
+      "name": "黄色",
+      "selectedDensity": 60,
+      "correctionFactor": 1
+    },
+    {
+      "id": "gray",
+      "name": "グレー",
+      "selectedDensity": 65,
+      "correctionFactor": 0.9230769230769231
+    }
+  ]
+}
